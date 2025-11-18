@@ -1,0 +1,135 @@
+/**
+ * Responsive CSS - Breakpoint-specific styles
+ * Supports 320px-3840px viewport per constitutional requirements
+ */
+
+@import './tokens.css';
+
+/* Breakpoints
+ * Mobile: 320-767px
+ * Tablet: 768-1023px
+ * Desktop: 1024px+
+ * Large Desktop: 1440px+
+ */
+
+/* Mobile (< 768px) - Stacked layout */
+@media (max-width: 767px) {
+  .shell {
+    grid-template-areas:
+      'topbar'
+      'canvas'
+      'inspector';
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--shell-top-bar-height) 1fr auto;
+  }
+
+  .shell-leftrail {
+    display: none;
+  }
+
+  .shell-sidebar {
+    position: fixed;
+    top: var(--shell-top-bar-height);
+    left: 0;
+    height: calc(100vh - var(--shell-top-bar-height));
+    z-index: var(--z-modal);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shell-sidebar[data-visible='false'] {
+    transform: translateX(-100%);
+  }
+
+  .shell-inspector {
+    max-height: 50vh;
+    overflow-y: auto;
+    resize: none;
+  }
+
+  /* Hide inspector advanced features on mobile */
+  .inspector-tab[data-priority='low'] {
+    display: none;
+  }
+}
+
+/* Tablet (768px - 1023px) - Condensed layout */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shell {
+    grid-template-columns: var(--shell-left-rail-width) auto 1fr auto;
+  }
+
+  .shell-inspector {
+    width: var(--shell-inspector-width-min);
+    min-width: var(--shell-inspector-width-min);
+    resize: none;
+  }
+
+  .shell-sidebar[data-visible='true'] {
+    width: 240px;
+  }
+}
+
+/* Desktop (1024px+) - Full layout */
+@media (min-width: 1024px) {
+  .shell {
+    grid-template-columns: var(--shell-left-rail-width) auto 1fr auto;
+  }
+
+  .shell-inspector {
+    width: var(--shell-inspector-width-default);
+    resize: horizontal;
+  }
+}
+
+/* Large Desktop (1440px+) - Optimized spacing */
+@media (min-width: 1440px) {
+  .shell-sidebar[data-visible='true'] {
+    width: 320px;
+  }
+
+  .shell-inspector {
+    width: 400px;
+  }
+}
+
+/* Ultra-wide (2560px+) - Maximum spacing */
+@media (min-width: 2560px) {
+  .shell-sidebar[data-visible='true'] {
+    width: 360px;
+  }
+
+  .shell-inspector {
+    width: 480px;
+  }
+}
+
+/* Reduced motion preference - Constitutional accessibility requirement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .shell-sidebar {
+    transition: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: #000000;
+    --focus-outline-width: 3px;
+  }
+
+  .shell-topbar,
+  .shell-leftrail,
+  .shell-sidebar,
+  .shell-inspector {
+    border-color: var(--color-border);
+    border-width: 2px;
+  }
+}
